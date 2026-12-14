@@ -1,5 +1,10 @@
 import {getEventHash, getPublicKey, nip19, signEvent, SimplePool} from "nostr-tools";
 
+export function noteContent(post = "", imageLink?: string): string {
+    if (!imageLink) return post
+    return post ? post + "\n\n" + imageLink : imageLink
+}
+
 export class NostrService {
 
     private pool = new SimplePool()
@@ -20,9 +25,7 @@ export class NostrService {
     }
 
     postWithExtension(nostr: { getPublicKey: () => Promise<string>, signEvent: (event: any) => Promise<string> }, post: string, imageLink?: string){
-        if(imageLink){
-            post = post + "\n\n"+imageLink
-        }
+        post = noteContent(post, imageLink)
 
         console.log("post "+ post)
 
@@ -59,9 +62,7 @@ export class NostrService {
 
         console.log("imageLink" + imageLink)
 
-        if(imageLink){
-            post = post + "\n\n"+imageLink
-        }
+        post = noteContent(post, imageLink)
 
         console.log("post "+ post)
 
